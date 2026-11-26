@@ -8,7 +8,7 @@ export async function getAllProjects() {
     const published = await getCollection('published');
 
     return {
-        workInProgress: workInProgress.filter((p) => !p.data.draft),
+        workInProgress: workInProgress.filter((p) => !p.data.draft).sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0)),
         workingPaper: workingPaper.filter((p) => !p.data.draft).sort((a, b) => Number(!!b.data.jobMarketPaper) - Number(!!a.data.jobMarketPaper)),
         published: published.filter((p) => !p.data.draft)
     };

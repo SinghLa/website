@@ -32,6 +32,8 @@ const workInProgress = defineCollection({
         note: z.string().optional(),
         draft: z.boolean(),
         links: z.string().optional(),
+        // Higher numbers appear lower in the list; projects without one keep their default order at the top.
+        order: z.number().optional(),
     })
 });
 
